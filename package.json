@@ -1,0 +1,60 @@
+{
+  "name": "insomnia-plugin-paymos",
+  "version": "1.0.0",
+  "description": "Official Paymos plugin for Insomnia: auto-sign Paymos Merchant API v1 HMAC-SHA256 requests and generate or verify X-Webhook-Signature headers.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "author": "Paymos Labs <alex@paymos.io>",
+  "homepage": "https://paymos.io/docs/testing",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Paymos-labs/insomnia-plugin-paymos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Paymos-labs/insomnia-plugin-paymos/issues"
+  },
+  "keywords": [
+    "insomnia",
+    "insomnia-plugin",
+    "paymos",
+    "hmac",
+    "hmac-sha256",
+    "webhooks",
+    "crypto-payments",
+    "stablecoins",
+    "usdt",
+    "usdc",
+    "xaut",
+    "merchant-api"
+  ],
+  "insomnia": {
+    "name": "paymos",
+    "displayName": "Paymos Merchant API & Webhook Signer",
+    "description": "Sign Paymos Merchant API v1 HMAC-SHA256 requests automatically and generate or verify X-Webhook-Signature headers inside Insomnia.",
+    "publisher": {
+      "name": "Paymos Labs"
+    }
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

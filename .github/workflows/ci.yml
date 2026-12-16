@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Run unit and conformance tests
+        run: npm test
+
+      - name: Verify CommonJS plugin entry point
+        run: |
+          node -e "const p = require('./index.js'); if (!Array.isArray(p.requestHooks) || p.requestHooks.length !== 1) throw new Error('Missing requestHooks'); if (!Array.isArray(p.templateTags) || p.templateTags.length !== 4) throw new Error('Missing templateTags'); if (!Array.isArray(p.requestActions) || p.requestActions.length !== 1) throw new Error('Missing requestActions'); console.log('CJS smoke check passed:', Object.keys(p).join(', '));"
+
+      - name: Verify npm package contents
+        run: npm pack --dry-run
