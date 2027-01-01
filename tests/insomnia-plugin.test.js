@@ -114,7 +114,7 @@ describe('Insomnia Plugin Entry Point & Package Schema', () => {
       fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')
     );
     expect(pkg.name).toBe('insomnia-plugin-paymos');
-    expect(pkg.version).toBe('1.0.0');
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(pkg.main).toBe('index.js');
     expect(pkg.license).toBe('MIT');
     expect(pkg.homepage).toBe('https://paymos.io/docs/testing');

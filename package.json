@@ -1,6 +1,6 @@
 {
   "name": "insomnia-plugin-paymos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official Paymos plugin for Insomnia: auto-sign Paymos Merchant API v1 HMAC-SHA256 requests and generate or verify X-Webhook-Signature headers.",
   "main": "index.js",
   "engines": {
